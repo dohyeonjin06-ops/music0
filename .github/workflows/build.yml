@@ -1,0 +1,40 @@
+name: Build APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o NowPlayingLyrics-project.zip -d project
+      - name: Apply custom icon if icon.png exists
+        run: |
+          if [ -f icon.png ]; then
+            which convert >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y imagemagick)
+            for spec in mdpi:108:72 hdpi:162:108 xhdpi:216:144 xxhdpi:324:216 xxxhdpi:432:288; do
+              IFS=: read d canvas fg <<< "$spec"
+              convert icon.png -resize "${fg}x${fg}^" -gravity center -crop "${fg}x${fg}+0+0" +repage -background none -extent "${canvas}x${canvas}" "PNG32:project/app/src/main/res/mipmap-$d/ic_launcher_foreground.png"
+            done
+          fi
+      - name: Add google-services.json if present
+        run: |
+          if [ -f google-services.json ]; then cp google-services.json project/app/google-services.json; fi
+      - name: Restore debug keystore
+        run: base64 -d project/app/debug.keystore.b64 > project/app/debug.keystore
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        working-directory: project
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NowPlayingLyrics-debug-apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
