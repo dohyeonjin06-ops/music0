@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "691643323429",
+    "project_id": "kimic-532ba",
+    "storage_bucket": "kimic-532ba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:691643323429:android:c593ffd26d51cafcc01bcc",
+        "android_client_info": {
+          "package_name": "com.example.nowplaying"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "691643323429-a7et6fmbm744jvoc39dh6hbi430dufp5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nowplaying",
+            "certificate_hash": "75aae74c49bcf11631d14566a72bbf9a86775f96"
+          }
+        },
+        {
+          "client_id": "691643323429-onn4b2e5fk5q7ncg9ok1ef0m29ddo2df.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpmtqwgR97gK_hqWwVMc6m1YqW3-Wq_20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "691643323429-onn4b2e5fk5q7ncg9ok1ef0m29ddo2df.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
